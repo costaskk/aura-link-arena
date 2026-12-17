@@ -335,6 +335,72 @@ textarea{width:100%;min-height:90px;background:#0008;color:var(--ink);border:2px
 .bt .thp{margin:4px 0}
 .bt .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt .act.now .card{outline:2px solid #fff;box-shadow:0 0 14px var(--tc)}
+.land,.spellArt{display:block;background-position:var(--cx) var(--cy)}
+.land{position:absolute;inset:0;z-index:-1;background-image:url(worlds.png);background-size:201% 302%}
+.spellArt{aspect-ratio:1;background-image:url(arts.png);background-size:302% 202%}
+.chapterArt,.journey{isolation:isolate;position:relative;overflow:hidden;border-radius:14px}
+.chapterArt{height:170px;display:grid;align-items:end;padding:14px;margin:6px 0 12px}
+.chapterArt h3{margin:0;font-size:32px}
+.journey:after,.chapterArt:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(80deg,#080919ed,#0d071399 46%,#0a0a1311)}
+.journey b{font-size:clamp(28px,6.6vw,43px);margin:7px 0 3px}
+.journey strong{margin-top:14px}
+.journey .overline{color:#fada84}
+.upnext,.milestone,.wallet,.joined{display:flex;align-items:center;gap:12px;background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;text-align:left;padding:9px 12px}
+.upnext>span,.milestone .card,.joined .pimg{width:53px;flex-shrink:0;border-radius:8px;overflow:hidden}
+.upnext>div,.milestone>div{flex:1}
+.upnext b,.milestone b,.joined b{font:23px var(--hd);letter-spacing:1px}
+.milestone b{display:block}
+.upnext small,.milestone small,.bannerInfo small{display:block;color:var(--gold);font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:1px}
+.upnext em,.milestone span,.seals small{font-size:11px;color:var(--dim);font-style:normal}
+.upnext strong{font-size:24px}
+.milestone{margin:12px 0;border-left:3px solid var(--tone)}
+.milestone strong,.wallet strong{color:var(--gold);font-size:14px}
+.trail{margin:14px 0;width:100%;min-height:145px;justify-content:center}
+.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;text-align:center;font-size:12px}
+.seals .spellArt{border-radius:50%;border:2px solid var(--gold);margin:4px 12%}
+.seals .missing{filter:grayscale(1);opacity:.6}
+.seals small{display:block}
+.wallet{justify-content:space-between}
+.wallet button{font-size:13px;font-weight:900}
+.exclusive{overflow:hidden;margin:16px 0;background:linear-gradient(140deg,color-mix(in srgb,var(--tone) 30%,#100c21),#100f1f);border-radius:16px;border:1px solid color-mix(in srgb,var(--tone) 45%,transparent)}
+.bannerFaces{display:flex;height:clamp(136px,42vw,194px);overflow:hidden}
+.bannerFaces button{position:relative;width:50%;padding:0;overflow:hidden}
+.bannerFaces .atlas{position:absolute;top:44%;left:50%;transform:translate(-50%,-44%);width:113%;height:auto}
+.bannerFaces b{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#0b0b17ed);padding:24px 12px 5px;text-align:left;font:24px var(--hd);letter-spacing:1px;text-shadow:1px 2px #000}
+.bannerInfo{padding:12px 16px}
+.bannerInfo h3{font-size:30px;margin:2px 0;line-height:1}
+.bannerInfo>span{display:block;font-size:12px;margin:6px 0 10px}
+.bannerInfo button{font-size:18px;flex:1}
+.tactics{display:flex;align-items:stretch;margin:3px 10px;gap:6px;flex-shrink:0}
+.tactics #skill{flex:1;margin:0;padding:5px 8px}
+.tactics #skill:enabled strong{padding:3px;font-size:11px}
+.tactics #skill small{font-size:10px}
+#guard{border-radius:9px;background:#26375e;border:1px solid #78e5ff;color:#abf4ff;font-size:12px;font-weight:1000;min-width:72px}
+#guard:disabled{opacity:.5}
+#guard.danger{background:#a62138;color:white;border-color:red;opacity:1}
+#combo{font:18px var(--hd);letter-spacing:1px;color:#a6afc8}
+#combo.ready{color:#ffd74f}
+.impactPanel{position:absolute;inset:0;background:#080715;isolation:isolate;overflow:hidden;pointer-events:auto;cursor:pointer;animation:fin .14s;display:grid;grid-template-rows:1fr 1.15fr}
+.cutHero,.cutSpell{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cutHero{clip-path:polygon(0 0,100% 0,100% 85%,0% 100%);z-index:2;background:#090919;animation:openPanel .23s ease-out}
+@keyframes openPanel{from{clip-path:polygon(0 95%,100% 80%,100% 85%,0 100%)}}
+.cutHero .pimg{flex:1;min-width:0;object-fit:cover}
+.cutHero .atlas{aspect-ratio:1;height:auto}
+.cutHero:has(.pimg+.pimg){display:grid;grid-template-rows:1fr 1fr}
+.cutHero:has(.pimg+.pimg) .pimg{width:100%;height:auto;max-height:100%;object-fit:cover}
+.cutSpell{margin-top:-17%;background:#080715;container-type:size}
+.cutSpell>*{position:absolute;width:max(100cqw,100cqh);height:auto}
+.cutSpell video{max-height:100%;object-fit:contain}
+.cutSpell video{opacity:0}
+.cutSpell video.visible{opacity:1}
+.moveTitle{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%) rotate(-7deg);color:white;z-index:4;text-align:center;background:linear-gradient(90deg,transparent,#080513fa 25% 80%,transparent);padding:9px 4px;box-shadow:0 3px var(--tone),0 -3px var(--tone);animation:revealMove .26s ease-out}
+.moveTitle small{display:block;font:1000 13px Nunito;text-transform:uppercase;letter-spacing:2px;color:#ffe377}
+.moveTitle b{font:clamp(29px,8vw,46px)/1 var(--hd);letter-spacing:1px;text-shadow:2px 3px var(--tone)}
+.skipTip{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:#000c;padding:5px 12px;border-radius:20px;font-size:11px}
+@keyframes revealMove{from{transform:translate(-90%,-50%) rotate(-7deg)}}
+@media(min-width:840px){.hub{gap:16px}.test #app.lobby .hub{padding:18px 25px}.journey{padding:15px 20px}.upnext{padding-block:7px}}
+@media(max-width:839px){.deck:has(.upnext){grid-template-rows:min(28dvh,290px) 1fr}.deck:has(.upnext) .hub{gap:11px}.upnext{padding:6px 10px}.upnext>span{width:46px}.test #top{padding-inline:8px}.cur{padding-right:6px;font-size:12px}.shortcuts b{font-size:25px}}
+
 </style>
 </head>
 <body>
@@ -348,7 +414,7 @@ textarea{width:100%;min-height:90px;background:#0008;color:var(--ink);border:2px
 {
 /* ============ utilities ============ */
 const TEST=new URLSearchParams(location.search).get('test')==='1';
-document.body.classList.toggle('test',TEST);
+document.body.classList.add('test');
 if(TEST)document.title='Aura Link Arena · Local Test';
 const $=s=>document.querySelector(s);
 const app=$('#app'),main=$('#main'),fx=$('#fx');
@@ -405,13 +471,30 @@ Echo|Breeze Wanderer|G|0|1
 Marrow|Grave Digger|U|0|0
 Solenne|Phoenix Regent|B|4|2|e
 Kaito|Leviathan Rider|T|4|0|e
-Raze|Eclipse Tyrant|U|4|3|e`;
+Raze|Eclipse Tyrant|U|4|3|e
+Nara|Cinder Ronin|B|3|0
+Jin|Breaker of Tides|T|3|1
+Cleo|Falcon Keeper|G|3|2
+Roan|Circuit Rider|V|3|1
+Sable|Veilweaver|U|3|3
+Basil|Tiger General|B|4|4
+Iona|Oracle of Dawn|V|4|0
+Neru|Crown of Ice|T|4|1
+Aster|Starless Knight|U|4|2
+Rook|The Dragon Hand|B|4|0
+Maris|Corsair Queen|T|4|1
+Vesper|Grove Warden|G|4|2
+Talon|King of Thunder|V|4|3
+Eira|The Crescent Blade|U|4|1
+Cato|Winter Shogun|T|4|2`;
 const PAS=[{k:'atk',d:'ATK +{v}% on Special or Ultimate',v:[10,15,25,40,60]},{k:'guard',d:'Takes {v}% less damage',v:[5,10,15,20,30]},{k:'heal',d:'Recovers {v}% team HP when attacking',v:[1,2,3,4,6]},{k:'crit',d:'{v}% chance of a critical hit',v:[5,10,20,30,40]},{k:'energy',d:'+{v} Energy on every link',v:[1,1,2,2,3]}];
 const UNITS=RAW.trim().split('\n').map((l,i)=>{const[name,title,t,r,h,e]=l.split('|');const R=rng(i*977+13),w=WORDS[t];
   return{id:i,name,title,t,r:+r,h:+h,ev:!!e,hc:pick(HAIR,R),sk:pick(SKIN,R),oc:pick(OUT,R),hp:3600+R()*1200|0,atk:1150+R()*350|0,def:280+R()*180|0,
   sp:pick(w,R)+' '+pick(SUF1,R),ul:pick(w,R)+' '+pick(SUF2,R),ls:{t:+r>=2?t:'all',p:[8,12,20,40,70][+r]},pa:PAS[(i*3+(+r))%5]}});
 const EVU=UNITS.filter(u=>u.ev).map(u=>u.id);
-let POOL=UNITS.filter(u=>!u.ev);
+const exclusive=id=>id>=42&&id<48;
+const regular=u=>u.custom?!!u.pool:u.id<30;
+let POOL=UNITS.filter(regular);
 const allU=()=>UNITS.filter(Boolean);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -423,7 +506,7 @@ const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=
 const MK=['img','vsp','vul'];
 function mkCustom(c){const R=rng(c.cid*977+13);return{id:c.cid,custom:1,pool:c.pool,name:esc(c.name),title:esc(c.title),t:c.t,r:c.r,h:c.cid%5,ev:false,hc:pick(HAIR,R),sk:pick(SKIN,R),oc:pick(OUT,R),
  hp:3600+R()*1200|0,atk:1150+R()*350|0,def:280+R()*180|0,sp:esc(c.sp),ul:esc(c.ul),ls:{t:c.r>=2?c.t:'all',p:[8,12,20,40,70][c.r]},pa:PAS[c.pk]}}
-function buildCustom(){for(let i=100;i<UNITS.length;i++)delete UNITS[i];(S.custom||[]).forEach(c=>UNITS[c.cid]=mkCustom(c));POOL=allU().filter(u=>!u.ev&&(!u.custom||u.pool))}
+function buildCustom(){for(let i=100;i<UNITS.length;i++)delete UNITS[i];(S.custom||[]).forEach(c=>UNITS[c.cid]=mkCustom(c));POOL=allU().filter(regular)}
 async function loadMedia(only){for(const c of S.custom||[]){if(only!=null&&c.cid!==only)continue;for(const k of MK){const key=k+c.cid;if(MEDIA[key]){URL.revokeObjectURL(MEDIA[key]);delete MEDIA[key]}
  if(c[k])try{const b=await IDB.get(key);if(b)MEDIA[key]=URL.createObjectURL(b)}catch(e){}}}}
 async function prepImg(f){if(f.type==='image/gif'||(f.type==='image/webp'&&f.size<3e6)||f.size<4e5)return f;
@@ -438,11 +521,11 @@ const CHAPT=['V','B','T','U','G','U'];
 
 /* ============ save ============ */
 const KEY=TEST?'auralink_test_v1':'auralink_save_v1';
-const fresh=()=>({v:1,gems:150,coins:5000,st:30,stT:Date.now(),rank:1,rxp:0,units:{},team:[],cleared:{},cry:{B:0,T:0,G:0,V:0,U:0},mis:{day:'',p:{},c:{}},ach:{},login:{day:'',n:0},tower:0,exch:{day:'',n:0},evd:{day:'',c:{}},snd:1,auto:0,pulls:0,custom:[],cnext:100,vid:1});
+const fresh=()=>({v:1,credits:0,pity:[0,0,0],gems:20,coins:5000,st:30,stT:Date.now(),rank:1,rxp:0,units:{},team:[],cleared:{},cry:{B:0,T:0,G:0,V:0,U:0},mis:{day:'',p:{},c:{}},ach:{},login:{day:'',n:0},tower:0,exch:{day:'',n:0},evd:{day:'',c:{}},snd:1,auto:0,pulls:0,custom:[],cnext:100,vid:1});
 let S;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function addUnit(id){const u=UNITS[id];const o=S.units[id];if(!o){S.units[id]={lvl:1,xp:0,rar:u.r,dup:0};return'new'}if(o.dup<5){o.dup++;return'dup'}S.coins+=500*(u.r+1);return'coins'}
-function stats(id){const u=UNITS[id],o=S.units[id]||{lvl:1,rar:u.r,dup:0};const m=RMUL[o.rar]*(1+(o.lvl-1)*0.025)*(1+o.dup*0.06);return{hp:u.hp*m|0,atk:u.atk*m|0,def:u.def*m|0,pv:u.pa.v[o.rar],rar:o.rar,lvl:o.lvl,dup:o.dup}}
+function stats(id){const u=UNITS[id],o=S.units[id]||{lvl:1,rar:u.r,dup:0};const m=(1+.05*bond(id))*RMUL[o.rar]*(1+(o.lvl-1)*0.025)*(1+o.dup*0.06);return{hp:u.hp*m|0,atk:u.atk*m|0,def:u.def*m|0,pv:u.pa.v[o.rar],rar:o.rar,lvl:o.lvl,dup:o.dup}}
 const stMax=()=>Math.min(120,30+S.rank*2);
 function tickSt(){const mx=stMax();if(S.st>=mx){S.stT=Date.now();return}const n=Math.floor((Date.now()-S.stT)/120000);if(n>0){S.st=Math.min(mx,S.st+n);S.stT+=n*120000}}
 function chkDay(){const d=today();if(S.mis.day!==d){S.mis={day:d,p:{},c:{}}}if(S.exch.day!==d)S.exch={day:d,n:0};if(S.evd.day!==d)S.evd={day:d,c:{}}}
@@ -461,14 +544,14 @@ function portrait(u,o={}){
   if(!u.custom){
     let id=u.id;
     if(u.en){
-      const guest=UNITS.slice(0,33).find(p=>p.name===u.name);
+      const guest=UNITS.slice(0,48).find(p=>p.name===u.name);
       const monster=[...GRUNT,...BOSS].indexOf(u.name);
       const guardian=[11,12,14,10,13][TK.indexOf(u.t)];
-      id=u.tile??guest?.id??(33+(monster>=0?monster:guardian));
+      id=u.tile??guest?.id??(48+(monster>=0?monster:guardian));
     }
-    const enemy=id>=33,starter=id<6,cols=enemy?4:3,rows=enemy?4:starter?2:3;
-    const sheet=enemy?'enemies':starter?'fighters':'squad'+(1+Math.floor((id-6)/9));
-    const i=enemy?id-33:starter?id:(id-6)%9;
+    const enemy=id>=48,starter=id<6||exclusive(id),cols=enemy?4:3,rows=enemy?4:starter?2:3;
+    const sheet=enemy?'enemies':exclusive(id)?'exclusive':id>=33?'recruits':starter?'fighters':'squad'+(1+Math.floor((id-6)/9));
+    const i=enemy?id-48:exclusive(id)?id-42:starter?id:(id-6)%9;
     return `<span class="pimg atlas" style="background-image:url(${sheet}.png);background-size:${cols*101}% ${rows*101}%;--x:${100*(i%cols)/(cols-1)}%;--y:${100*Math.floor(i/cols)/(rows-1)}%"></span>`;
   }
   if(u.custom&&MEDIA['img'+u.id])return`<img class="pimg" src="${MEDIA['img'+u.id]}" alt="">`;
@@ -515,7 +598,7 @@ const NAV=[['home','Home','M3 11L12 3l9 8v10h-6v-6H9v6H3z'],['story','Story','M4
 function renderTop(){tickSt();chkDay();const claim=DAILY.filter(m=>(S.mis.p[m.k]||0)>=m.n&&!S.mis.c[m.k]).length;
   $('#top').innerHTML=`<div class="rk"><b>R${S.rank}</b><div class="bar"><i style="width:${S.rxp/(S.rank*120)*100}%"></i></div></div>${TEST?'<span class="local"><i></i>Local test</span>':`<span class="cur"><i class="i-s"></i>${S.st}/${stMax()}</span><span class="cur"><i class="i-c"></i>${fmt(S.coins)}</span><span class="cur"><i class="i-g"></i>${fmt(S.gems)}</span>`} `;
   $('#nav').innerHTML=NAV.map(([k,l,p])=>`<button class="${screen===k||(k==='more'&&['units','missions','shop','settings','roster','redit'].includes(screen))?'on':''}" data-act="go" data-arg="${k}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="${p}"/></svg>${l}${k==='more'&&claim?' •':''}</button>`).join('')}
-function render(){app.classList.toggle('lobby',TEST&&screen==='home');renderTop();$('#top').style.display=$('#nav').style.display='';main.innerHTML=SCR[screen]();AFTER[screen]?.();main.scrollTop=sub.keepScroll?main.scrollTop:0;save()}
+function render(){app.classList.toggle('lobby',screen==='home');renderTop();$('#top').style.display=$('#nav').style.display='';main.innerHTML=SCR[screen]();AFTER[screen]?.();main.scrollTop=sub.keepScroll?main.scrollTop:0;save()}
 function go(s){screen=s;sub={};sfx('tap');render()}
 function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox">${html}</div>`;app.append(m);m.addEventListener('click',e=>{if((e.target===m&&!m.querySelector('.res'))||e.target.closest('[data-close]'))m.remove()});return m}
 const closeModals=()=>document.querySelectorAll('.modal').forEach(m=>m.remove());
@@ -525,10 +608,10 @@ function foe(d,t,boss,seed,name){const R=rng(seed);
   const affinities='BBGVUVGTUB';
   const who=name||pick(GRUNT.filter((_,i)=>!t||affinities[i]===t),R);
   return{en:1,id:seed,name:who,t:t||affinities[GRUNT.indexOf(who)]||pick(TK,R),h:Math.floor(R()*5),boss,
-  mhp:5200*Math.pow(1.19,d-1)*(boss?3.2:1)*(.9+R()*.2)|0,atk:620*Math.pow(1.14,d-1)*(boss?1.3:1)|0,def:140*Math.pow(1.12,d-1)|0}}
+  mhp:6200*Math.pow(1.115,d-1)*(boss?3.2:1)*(.9+R()*.2)|0,atk:710*Math.pow(1.104,d-1)*(boss?1.3:1)|0,def:140*Math.pow(1.12,d-1)|0}}
 function waves(d,seed,o={}){const R=rng(seed),w=[];const n=o.n||2;for(let i=0;i<n;i++){const c=d>3&&R()<.55?2:1;w.push(Array.from({length:c},(_,j)=>foe(d,o.t,0,seed*7+i*13+j)))}
   if(o.boss)w.push([foe(d+1,o.bt||o.t,1,seed*3+1,o.boss)]);return w}
-function stageList(){const L=[];CHAP.forEach((c,ci)=>{for(let s=0;s<5;s++){const d=ci*5+s+1,b=s===4;L.push({id:`s${ci}-${s}`,ch:ci,name:`${c} · ${s+1}`,d,cost:3+ci,boss:b,w:()=>waves(d,d*101,{boss:b?BOSS[ci]:null,bt:CHAPT[ci],n:b?2:2+(s>2)}),rw:{coins:180*d,gems:b?15:5,xp:60*d}})}});return L}
+function stageList(){const L=[];CHAP.forEach((c,ci)=>{for(let s=0;s<5;s++){const d=ci*5+s+1,b=s===4;L.push({id:`s${ci}-${s}`,ch:ci,name:`${c} · ${s+1}`,d,cost:0,boss:b,w:()=>waves(d,d*101,{boss:b?BOSS[ci]:null,bt:CHAPT[ci],n:b?2:2+(s>2)}),rw:{coins:180*d,gems:b?15:5,xp:150*d}})}});return L}
 const STORY=stageList();
 const EVTS=[
  {id:'train',name:'Daily Training',desc:'Earn plenty of coins to train your fighters.',a:'#d07a12',b:'#5a2a00',tiers:[3,10,20].map((d,i)=>({id:'tr'+i,name:['Novice','Veteran','Master'][i]+' Training',d,cost:5+i*5,w:()=>waves(d,500+i),rw:{coins:[3000,9000,22000][i],xp:80*d}}))},
@@ -550,7 +633,148 @@ function mirrorRush(){
     })};
 }
 
-function testHome(){
+// The last nine core fighters join through first clears only.
+const RECRUITS=[1,3,5,8,10,15,20,25,30];
+const storyWins=()=>STORY.filter(s=>S.cleared[s.id]).length;
+const nextStage=()=>STORY.find(s=>!S.cleared[s.id]);
+const goal=id=>RECRUITS[id-33];
+const canEnter=s=>TEST||s.ch==null||s===STORY[0]||!!S.cleared[STORY[STORY.indexOf(s)-1]?.id];
+function grantRecruits(){
+ const earned=[];
+ RECRUITS.forEach((stage,i)=>{
+   const id=33+i;
+   if(!S.units[id]&&(TEST||S.cleared[STORY[stage-1].id])){
+     addUnit(id);
+     S.units[id].lvl=Math.min(MAXLV[UNITS[id].r],Math.max(1,stage));
+     earned.push(id);
+   }
+ });
+ return earned;
+}
+function world(ch){
+ return `<div class="land" style="--cx:${ch%2*100}%;--cy:${Math.floor(ch/2)*50}%"></div>`;
+}
+function campaignHero(){
+ const next=nextStage(),n=storyWins(),i=RECRUITS.findIndex((stage,j)=>!S.units[33+j]);
+ const ally=UNITS[33+i];
+ if(!next)return `<button class="rush journey" data-act="play" data-arg="rush">${world(5)}
+ <span class="overline">Campaign complete · 30 / 30</span><b>Mirror Rush</b>
+ <span>${S.bestRush?'Best clear · '+S.bestRush+' turns':'Face three champions'}</span><strong>Challenge ▶</strong></button>`;
+ return `<button class="rush journey" data-act="play" data-arg="story:${next.id}">${world(next.ch)}
+ <span class="overline">Chapter 0${next.ch+1} &nbsp; / &nbsp; Stage ${STORY.indexOf(next)%5+1} of 5</span>
+ <b>${CHAP[next.ch]}</b><span>${next.boss?BOSS[next.ch]:n+' of 30 stages cleared'}</span>
+ <strong>${n?'Continue':'Begin story'} &nbsp; ▶</strong></button>
+ ${i<0?'':`<button class="upnext" data-act="go" data-arg="path">
+ <span>${portrait(ally)}</span><div><small>Next recruit · Stage ${RECRUITS[i]}</small>
+ <b>${ally.name}</b> <em>${ally.title}</em>
+ <div class="bar"><i style="width:${Math.min(100,n/RECRUITS[i]*100)}%"></i></div></div><strong>›</strong></button>`}`;
+}
+function pathScreen(){
+ const n=storyWins();
+ return `<h2>Recruitment</h2><div class="pad">
+ <p class="small">Clear story stages to recruit these nine fighters. They join automatically. Tap a portrait for moves and stats.</p>
+ <div class="overline">Campaign &nbsp; ${n} / 30</div><div class="bar"><i style="width:${n/30*100}%"></i></div>
+ ${RECRUITS.map((stage,i)=>{
+  const u=UNITS[33+i],s=STORY[stage-1],owned=!!S.units[u.id];
+  return `<div class="milestone" style="--tone:${TY[u.t].c}">
+   ${card(u.id,{show:true,nolv:true,act:'unit'})}
+   <div><small>Ch ${s.ch+1} · Stage ${(stage-1)%5+1}</small><b>${u.name}</b><span>${u.title}</span></div>
+   <strong>${owned?'Joined':'Clear '+stage}</strong></div>`;
+ }).join('')}
+ <button class="btn gold" data-act="go" data-arg="story">Story</button></div>`;
+}
+function chapterArt(ch){
+ return `<div class="chapterArt">${world(ch)}<div><span class="overline">Chapter 0${ch+1}</span><h3>${CHAP[ch]}</h3></div></div>`;
+}
+function bond(id){return Math.min(5,Math.floor((S.units[id]?.bondXP||0)/5))}
+function bondLine(id){
+ const level=bond(id),xp=S.units[id]?.bondXP||0;
+ return `<div class="sk"><b>Bond ${level}/5</b> · +${level*5}% stats · ${level===5?'Max bond':(5-xp%5)+' wins to next level'}
+ <div class="bar"><i style="width:${Math.min(100,xp*4)}%"></i></div></div>`;
+}
+function progressionStats(){
+ return `<button class="stage" data-act="go" data-arg="path"><div class="st"><b>Recruitment</b><span class="small">Story allies · ${RECRUITS.filter((_,i)=>S.units[33+i]).length}/9</span></div><strong>›</strong></button>`;
+}
+
+const BANNERS=[
+ {title:'Fire & Flood',ids:[42,43],tone:'#ff694b'},
+ {title:'Stormwatch',ids:[44,45],tone:'#69e6b3'},
+ {title:'Midnight Frost',ids:[46,47],tone:'#bb95ff'}
+];
+const ROUTES=[
+ {name:'Foundry Run',ch:1,t:'B',rule:'Blaze orbs give everyone double energy.',stages:['The smelter','Cinder vault','Dragon forge'],relic:'Phoenix seal',bonus:'+5% team ATK',art:0},
+ {name:'Sunken Court',ch:2,t:'T',rule:'Chains of 5+ restore an extra 6% HP.',stages:['Pearl harbor','Tidal stairs','Drowned throne'],relic:'Leviathan seal',bonus:'+5% team HP',art:1},
+ {name:'Cloudbreak',ch:4,t:'G',rule:'Start each battle with 5 charge.',stages:['Jade summit','Wind temple','Eye of the storm'],relic:'Eagle seal',bonus:'+5% team DEF',art:2}
+];
+const routes=ROUTES.map((r,j)=>r.stages.map((name,i)=>{
+ const d=[2,5,9][i],champ=UNITS[BANNERS[j].ids[0]];
+ return {name,id:'route'+j+'-'+i,route:j,step:i,cost:0,d,boss:i===2,
+   w:()=>i===2?[[{...foe(d,r.t,1,740+j,champ.name),t:champ.t,tile:champ.id}]]:waves(d,2410+j*9+i,{t:r.t,n:2}),
+   rw:{coins:1000*d,cry:{[r.t]:2+i},xp:170*d}};
+}));
+const hasRelic=j=>!!S.cleared[routes[j][2].id];
+const routeOpen=s=>s.step===0||!!S.cleared[routes[s.route][s.step-1].id];
+const creditReward=(s,first)=>s.route!=null?(first?[20,30,50][s.step]:5):s.ch!=null?(first?10:2):0;
+function art(i){
+ return `<span class="spellArt" style="--cx:${(i%3)*50}%;--cy:${i>2?100:0}%"></span>`;
+}
+function routePage(){
+ return `<h2>Expeditions</h2><div class="pad">
+ <p class="small">Choose any route. Earn credits, crystals and a permanent seal. No stamina required.</p>
+ ${ROUTES.map((r,j)=>`<button class="rush journey trail" data-act="route" data-arg="${j}">${world(r.ch)}
+ <span class="overline">${routes[j].filter(s=>S.cleared[s.id]).length}/3 cleared · ${hasRelic(j)?'Seal earned':'100 credits'}</span><b>${r.name}</b>
+ <span>${r.relic} · ${r.bonus}</span></button>`).join('')}
+ <h3>Seal collection</h3><div class="seals">${ROUTES.map((r,j)=>`<div class="${hasRelic(j)?'':'missing'}">${art(r.art)}<b>${r.relic}</b><small>${hasRelic(j)?r.bonus:'Locked'}</small></div>`).join('')}</div>
+ <button class="btn gold" data-act="go" data-arg="summon">Banners · ${S.credits} credits</button></div>`;
+}
+function routeDetail(){
+ const j=sub.route,r=ROUTES[j];
+ return `<div class="pad"><div class="chapterArt">${world(r.ch)}<div><span class="overline">Expedition</span><h3>${r.name}</h3></div></div>
+ <div class="sk">${r.rule}</div>
+ ${routes[j].map(s=>stageRow(s,'route',!routeOpen(s))).join('')}
+ <div class="sk"><b>${r.relic} · ${r.bonus}</b><br>${hasRelic(j)?'Equipped on every team.':'Win all three stages to equip this seal.'}</div>
+ <button class="btn alt" data-act="go" data-arg="routes">All expeditions</button></div>`;
+}
+function bannerView(){
+ return `<div class="wallet"><strong>✦ ${fmt(S.credits)} credits</strong><button data-act="go" data-arg="routes">Earn more ›</button></div>
+ <p class="small">Earn credits in Story and Expeditions. Each pull has a 20% chance of a featured UR. Get one within 5 pulls on that banner. Both featured fighters join before any featured duplicates.</p>
+ ${BANNERS.map((b,j)=>`<section class="exclusive" style="--tone:${b.tone}">
+ <div class="bannerFaces">${b.ids.map(id=>`<button aria-label="${UNITS[id].name}" data-act="unit" data-arg="${id}">${portrait(UNITS[id])}<b>${UNITS[id].name}${S.units[id]?' ✓':''}</b></button>`).join('')}</div>
+ <div class="bannerInfo"><small>Exclusive UR</small><h3>${b.title}</h3>
+ <span>Featured in ≤ ${5-S.pity[j]} pulls</span>
+ <div class="row">${[1,5].map(n=>`<button class="btn ${n===5?'gold':'blue'}" data-act="pull" data-arg="ex${j}:${n}" ${S.credits<10*n?'disabled':''}>×${n} · ${10*n} credits</button>`).join('')}</div></div></section>`).join('')}
+ <p class="small">A non-featured pull uses Standard Portal rates. Counters are separate and reset on each featured pull.</p>`;
+}
+function bannerRoll(j,already){
+ const pair=BANNERS[j].ids;
+ S.pity[j]++;
+ if(S.pity[j]<5&&Math.random()>=.2)return roll('std');
+ S.pity[j]=0;
+ const newIds=pair.filter(id=>!S.units[id]&&!already.includes(id));
+ return pick(newIds.length?newIds:pair);
+}
+function profileUpgrade(){
+ // Migrate old saves once. Do not recalculate spent credits on reload.
+ if(!S.campaignVersion){
+   S.credits=TEST?0:10*storyWins();
+   S.campaignVersion=1;
+ }
+ grantRecruits();
+}
+function rewardProgress(s,first,rw){
+ const credits=creditReward(s,first);
+ if(credits){S.credits+=credits;rw.push(['Banner credits','+'+credits])}
+ if(first&&s.step===2){const r=ROUTES[s.route];rw.push([r.relic,r.bonus])}
+ const joined=grantRecruits();
+ for(const id of S.team){
+   const o=S.units[id],before=bond(id);
+   o.bondXP=Math.min(25,(o.bondXP||0)+1);
+   if(bond(id)>before)rw.push([UNITS[id].name+' · Bond '+bond(id),'+5% stats']);
+ }
+ return joined;
+}
+
+function gameHome(){
   const u=UNITS[S.team[0]??0], c=TY[u.t].c;
   return `<div class="deck">
     <section class="cover" style="--tc:${c}">
@@ -562,18 +786,18 @@ function testHome(){
     <div class="hub">
       <div class="lineup"><button data-act="go" data-arg="team"><span class="overline">Active team</span><strong>Edit team &nbsp;›</strong></button>
       <div class="squad">${S.team.map(id=>card(id,{act:'unit',nolv:1})).join('')}</div></div>
-      <button class="rush" data-act="play" data-arg="rush">
+      ${TEST?`<button class="rush" data-act="play"  data-arg="rush">
         <span class="rushArt">${portrait(UNITS[2])}</span>
         <span class="overline">Boss challenge &nbsp; / &nbsp; 03 waves</span>
         <b>Mirror Rush</b>
         <span>${S.bestRush?'Best without revives · '+S.bestRush+' turns':'Zeph, Senna & Vex'}</span>
         <strong>Battle now &nbsp; ▶</strong>
-      </button>
+      </button>`:campaignHero()}
       <div class="shortcuts">
-        <button data-act="go" data-arg="summon"><b>Summon</b><span>Unlimited pulls</span></button>
-        <button data-act="go" data-arg="story"><b>Story</b><span>30 open stages</span></button>
+        <button data-act="go" data-arg="summon"><b>Summon</b><span>✦ ${S.credits} credits</span></button>
+        <button data-act="go" data-arg="routes"><b>Expeditions</b><span>${ROUTES.filter((r,i)=>hasRelic(i)).length}/3 seals</span></button>
       </div>
-      <div class="quick"><button data-act="go" data-arg="units">Fighters</button><button data-act="go" data-arg="roster">Import roster</button><button data-act="go" data-arg="settings">Settings</button></div>
+      <div class="quick"><button data-act="go" data-arg="units">Fighters</button><button data-act="go" data-arg="path">Recruitment</button><button data-act="go" data-arg="missions">Missions</button></div>
     </div>
   </div>`;
 }
@@ -640,39 +864,30 @@ function bindBatch(){
 }
 
 const SCR={
-home(){if(TEST)return testHome();const ld=S.team[0]??0,u=UNITS[ld],wk=weekly();return`<div class="hero" style="--tc:${TY[u.t].c}"><div class="rays"></div><div class="ld">${portrait(u,{bg:false})}</div><div class="nm">${u.name}<small>${u.title} · ${TY[u.t].n}</small></div>
- <div class="evb"><button class="btn gold" data-act="openev" data-arg="wk">${wk.name}</button><div class="small" style="margin-top:6px;text-shadow:1px 1px 0 #000">Limited event · this week</div></div></div>
- <div class="tiles">
- <button class="tile" style="--a:#ff6a1a;--b:#8a1c00" data-act="go" data-arg="story"><b>Story</b><span>${Object.keys(S.cleared).filter(k=>k[0]==='s').length}/${STORY.length} stages cleared</span></button>
- <button class="tile" style="--a:#c2187a;--b:#3a0430" data-act="go" data-arg="events"><b>Events</b><span>Training, trials, tower</span></button>
- <button class="tile" style="--a:#ffb020;--b:#7a3d00" data-act="go" data-arg="summon"><b>Summon</b><span>${fmt(S.gems)} gems earned</span></button>
- <button class="tile" style="--a:#1d8ad0;--b:#062a4a" data-act="go" data-arg="team"><b>Team</b><span>Leader: ${u.name}</span></button>
- <button class="tile" style="--a:#33a05a;--b:#06331a" data-act="go" data-arg="missions"><b>Missions</b><span>Daily gem rewards</span>${claimN()?`<span class="badge">${claimN()}</span>`:''}</button>
- <button class="tile" style="--a:#7a3cff;--b:#1d0a40" data-act="go" data-arg="units"><b>Fighters</b><span>${Object.keys(S.units).length}/${allU().length} collected</span></button>
- </div><p class="small pad">Every gem in Aura Link Arena is earned by playing. Nothing is for sale.</p>`},
+home:gameHome, path:pathScreen, routes:routePage, route:routeDetail,
 story(){const ch=sub.ch??Math.min(CHAP.length-1,Math.max(0,STORY.findIndex(s=>!S.cleared[s.id])/5|0));return`<h2>Story</h2><div class="tabs">${CHAP.map((c,i)=>`<button class="${i===ch?'on':''}" data-act="chap" data-arg="${i}">Ch ${i+1}</button>`).join('')}</div>
- <div class="pad"><h3>${CHAP[ch]}</h3>${STORY.filter(s=>s.ch===ch).map(s=>{const i=STORY.indexOf(s),lock=!TEST&&i>0&&!S.cleared[STORY[i-1].id];return stageRow(s,'story',lock)}).join('')}</div>`},
-events(){const wk=weekly();return`<h2>Events</h2><div class="pad">${[wk,...EVTS].map(e=>`<button class="ban" style="--a:${e.a};--b:${e.b};width:100%;text-align:left;min-height:110px" data-act="openev" data-arg="${e.id}"><b>${e.name}</b><p>${e.desc}${e.id==='tower'?` Best: floor ${S.tower}.`:''}</p>${e.uid!=null?`<div class="pv" style="width:34%">${portrait(UNITS[e.uid],{bg:false})}</div>`:''}</button>`).join('')}</div>`},
+ <div class="pad">${chapterArt(ch)}${progressionStats()}${STORY.filter(s=>s.ch===ch).map(s=>{const i=STORY.indexOf(s),lock=!TEST&&i>0&&!S.cleared[STORY[i-1].id];return stageRow(s,'story',lock)}).join('')}</div>`},
+events(){const wk=weekly();return`<h2>Events</h2><div class="pad"><button class="btn gold" data-act="go" data-arg="routes">Expeditions · earn credits</button>${[wk,...EVTS].map(e=>`<button class="ban" style="--a:${e.a};--b:${e.b};width:100%;text-align:left;min-height:110px" data-act="openev" data-arg="${e.id}"><b>${e.name}</b><p>${e.desc}${e.id==='tower'?` Best: floor ${S.tower}.`:''}</p>${e.uid!=null?`<div class="pv" style="width:34%">${portrait(UNITS[e.uid],{bg:false})}</div>`:''}</button>`).join('')}</div>`},
 event(){const e=sub.ev==='wk'?weekly():EVTS.find(x=>x.id===sub.ev);if(e.id==='tower'){const t=towerStage();return`<h2>${e.name}</h2><div class="pad"><p>${e.desc} Every fifth floor has a keeper worth 20 gems.</p><div class="panel"><h3 style="margin-top:0">Next: floor ${S.tower+1}</h3>${stageRow(t,'tower')}</div><button class="btn alt" data-act="go" data-arg="events">Back</button></div>`}
  let tiers=e.tiers;if(e.id==='cry'){const t=sub.t||'B';tiers=tiers.filter(x=>x.t===t);return`<h2>${e.name}</h2><div class="tabs">${TK.map(k=>`<button class="${k===t?'on':''}" data-act="crt" data-arg="${k}">${TY[k].n} (${S.cry[k]})</button>`).join('')}</div><div class="pad">${tiers.map(s=>stageRow(s,'ev')).join('')}<button class="btn alt" data-act="go" data-arg="events">Back</button></div>`}
  return`<h2>${e.name}</h2><div class="pad"><p>${e.desc}</p>${e.uid!=null?`<div style="width:110px;margin:0 auto 8px">${card(e.uid,{show:1})}</div>`:''}${tiers.map(s=>stageRow(s,'ev')).join('')}<button class="btn alt" data-act="go" data-arg="events">Back</button></div>`},
-summon(){const w=weekNo(),ft=TK[w%5];return`<h2>Summon</h2><div class="pad">
- ${[{id:'feat',n:`${TY[ft].n} Ascension`,p:`${TY[ft].n} fighters appear 3× as often this week.`,a:TY[ft].c,b:'#14061a',pv:POOL.filter(u=>u.t===ft&&u.r===4)[0]?.id??POOL.filter(u=>u.t===ft).sort((a,b)=>b.r-a.r)[0].id},{id:'std',n:'Standard Portal',p:'Every summonable fighter.',a:'#7a3cff',b:'#14061a',pv:2}].map(b=>`<div class="ban" style="--a:${b.a};--b:${b.b}"><div class="pv">${portrait(UNITS[b.pv],{bg:false})}</div><b>${b.n}</b><p>${b.p}</p><div class="row"><button class="btn blue" data-act="pull" data-arg="${b.id}:1" ${!TEST&&S.gems<5?'disabled':''}>Single · ${TEST?'Free':'5'}</button><button class="btn gold" data-act="pull" data-arg="${b.id}:10" ${!TEST&&S.gems<50?'disabled':''}>Multi ×10 · ${TEST?'Free':'50'}</button></div></div>`).join('')}
- <div class="panel small">Rates: UR 3% · SSR 12% · SR 35% · R 35% · N 15%. A multi summon always includes an SR or better. Duplicates add +1 potential (+6% stats, up to +5). ${TEST?'Unlimited free summons in local test mode.':'Gems come from story stages, events, missions, the tower, rank-ups and login bonuses.'}</div></div>`},
+summon(){const w=weekNo(),ft=TK[w%5];return`<h2>Summon</h2><div class="tabs"><button class="${!sub.standard?'on':''}" data-act="portal" data-arg="0">Exclusive</button><button class="${sub.standard?'on':''}" data-act="portal" data-arg="1">Standard</button></div><div class="pad">${!sub.standard?bannerView():`
+ ${[{id:'feat',n:`${TY[ft].n} Ascension`,p:`${TY[ft].n} fighters appear 3× as often this week.`,a:TY[ft].c,b:'#14061a',pv:POOL.filter(u=>u.t===ft&&u.r===4)[0]?.id??POOL.filter(u=>u.t===ft).sort((a,b)=>b.r-a.r)[0].id},{id:'std',n:'Standard Portal',p:'Core fighters and eligible custom fighters.',a:'#7a3cff',b:'#14061a',pv:2}].map(b=>`<div class="ban" style="--a:${b.a};--b:${b.b}"><div class="pv">${portrait(UNITS[b.pv],{bg:false})}</div><b>${b.n}</b><p>${b.p}</p><div class="row"><button class="btn blue" data-act="pull" data-arg="${b.id}:1" ${!TEST&&S.gems<5?'disabled':''}>Single · ${TEST?'Free':'5'}</button><button class="btn gold" data-act="pull" data-arg="${b.id}:10" ${!TEST&&S.gems<50?'disabled':''}>Multi ×10 · ${TEST?'Free':'50'}</button></div></div>`).join('')}
+ <div class="panel small">Rates: UR 3% · SSR 12% · SR 35% · R 35% · N 15%. A multi summon always includes an SR or better. Duplicates add +1 potential (+6% stats, up to +5). ${TEST?'Unlimited free summons in local test mode.':'Gems come from story stages, events, missions, the tower, rank-ups and login bonuses.'}</div>`}</div>`},
 team(){const sel=sub.slot??null;const own=Object.keys(S.units).map(Number).sort((a,b)=>S.units[b].rar-S.units[a].rar||stats(b).atk-stats(a).atk);
  return`<h2>Team</h2><div class="pad"><p class="small">Slot 1 is your leader. Fighters 1 to 3 act on odd turns and 4 to 6 on even turns. Tap a slot, then a fighter.</p>
  <div class="grid" style="grid-template-columns:repeat(6,1fr)">${[0,1,2,3,4,5].map(i=>S.team[i]!=null?card(S.team[i],{act:'slot',arg:i,cls:sel===i?'sel':'',tag:i===0?'LEAD':''}):`<button class="card ${sel===i?'sel':''}" style="--tc:#555" data-act="slot" data-arg="${i}"><span class="rr" style="--rc:#999">+</span></button>`).join('')}</div>
  ${S.team[0]!=null?`<div class="sk"><b>Leader skill:</b> ${lsText(UNITS[S.team[0]])}</div>`:''}
  <h3>${sel!=null?`Choose fighter for slot ${sel+1}`:'Your fighters'}</h3><div class="grid">${own.map(id=>card(id,{act:sel!=null?'setslot':'unit',arg:id,tag:S.team.includes(id)?'IN':''})).join('')}</div>
  <div class="row" style="margin-top:12px"><button class="btn alt" data-act="autoteam">Auto-build strongest team</button></div></div>`},
-more(){return`<h2>More</h2><div class="tiles">
+more(){return`<h2>More</h2><div class="pad">${progressionStats()}</div><div class="tiles">
  <button class="tile" style="--a:#7a3cff;--b:#1d0a40" data-act="go" data-arg="units"><b>Fighters</b><span>Train &amp; awaken</span></button>
  <button class="tile" style="--a:#33a05a;--b:#06331a" data-act="go" data-arg="missions"><b>Missions</b><span>Gem rewards</span>${claimN()?`<span class="badge">${claimN()}</span>`:''}</button>
  ${TEST?'<button class="tile" style="--a:#d07a12;--b:#5a2a00" data-act="go" data-arg="summon"><b>Summon</b><span>Unlimited pulls</span></button>':'<button class="tile" style="--a:#d07a12;--b:#5a2a00" data-act="go" data-arg="shop"><b>Exchange</b><span>Trade coins, no money</span></button>'}
  <button class="tile" style="--a:#ff4fd8;--b:#3a0430" data-act="go" data-arg="roster"><b>Custom roster</b><span>Your own fighters, art &amp; videos</span></button>
  <button class="tile" style="--a:#555;--b:#151515" data-act="go" data-arg="settings"><b>Settings</b><span>Sound, backup</span></button></div>
  <div class="pad"><div class="panel"><h3 style="margin-top:0">Type cycle</h3><p class="small">Each type deals 1.5× damage to the next and takes reduced damage from it:</p><div class="row">${TK.map(t=>`<span class="tchip" style="--tc:${TY[t].c}">${TY[t].n}</span> ›`).join(' ')} <span class="tchip" style="--tc:${TY.B.c}">Blaze</span></div>
- <h3>How to battle</h3><p class="small">Tap an orb for an automatic path or drag through matching neighbors, including diagonals. Rainbows match any color. The glowing path is a suggestion. Link 10 orbs across turns to charge a team ability, then activate it before linking. Chain 4 or more repeatedly for up to +50% damage. Orbs that match the fighter's type give 2 energy, others 1. 7+ energy fires a Special, 12+ an Ultimate. Linking 6+ orbs also heals the team.</p></div></div>`},
+ <h3>How to battle</h3><p class="small">Tap an orb for an automatic path or drag through matching neighbors, including diagonals. Rainbows match any color. The glowing path is a suggestion. Link 10 orbs across turns to charge a team ability, then activate it before linking. Link 4+ to build a combo. Three holds your streak and fewer break it. Every third combo triggers a partner attack. Spend 5 charge on Guard to cut incoming damage by 65% for one enemy phase. Watch for the red boss warning. Orbs that match the fighter's type give 2 energy, others 1. 7+ energy fires a Special, 12+ an Ultimate. Linking 6+ orbs also heals the team.</p></div></div>`},
 units(){const f=sub.f||'all';const ids=allU().map(u=>u.id).filter(id=>f==='all'||UNITS[id].t===f).sort((a,b)=>(!!S.units[b])-(!!S.units[a])||(S.units[b]?.rar??UNITS[b].r)-(S.units[a]?.rar??UNITS[a].r));
  return`<h2>Fighters</h2><div class="tabs"><button class="${f==='all'?'on':''}" data-act="uf" data-arg="all">All</button>${TK.map(t=>`<button class="${f===t?'on':''}" data-act="uf" data-arg="${t}">${TY[t].n}</button>`).join('')}</div><div class="pad" style="padding-top:8px"><div class="grid">${ids.map(id=>card(id,{act:'unit'})).join('')}</div></div>`},
 missions(){chkDay();return`<h2>Missions</h2><div class="pad"><h3>Daily (resets at midnight)</h3>${DAILY.map(m=>{const p=Math.min(m.n,S.mis.p[m.k]||0),c=S.mis.c[m.k];return`<div class="stage"><div class="st"><b>${m.d}</b><div class="bar" style="margin-top:4px"><i style="width:${p/m.n*100}%"></i></div><span class="small">${p}/${m.n} · ${m.g} gems</span></div><button class="btn ${c?'alt':'gold'}" data-act="claim" data-arg="${m.k}" ${c||p<m.n?'disabled':''}>${c?'Done':'Claim'}</button></div>`}).join('')}
@@ -682,7 +897,7 @@ shop(){chkDay();return`<h2>Exchange</h2><div class="pad"><p class="small">Everyt
  <div class="stage"><div class="st"><b>Refill stamina</b><span class="small">for 10 gems</span></div><button class="btn blue" data-act="buy" data-arg="st" ${S.gems<10||S.st>=stMax()?'disabled':''}>Refill</button></div>
  ${TK.map(t=>`<div class="stage"><div class="st"><b>1 ${TY[t].n} crystal</b><span class="small">for 3,000 coins · you have ${S.cry[t]}</span></div><button class="btn" data-act="buy" data-arg="c${t}" ${S.coins<3000?'disabled':''}>Trade</button></div>`).join('')}</div>`},
 settings(){return`<h2>Settings</h2><div class="pad"><div class="stage"><div class="st"><b>Sound effects</b></div><button class="btn ${S.snd?'gold':'alt'}" data-act="snd">${S.snd?'On':'Off'}</button></div>
- <div class="stage"><div class="st"><b>Fighter videos</b><span class="small">Play leader entrances, active skills and custom attack clips</span></div><button class="btn ${S.vid?'gold':'alt'}" data-act="vid">${S.vid?'On':'Off'}</button></div>
+ <div class="stage"><div class="st"><b>Fighter videos</b><span class="small">Play occasional entrances, elemental attacks and custom videos</span></div><button class="btn ${S.vid?'gold':'alt'}" data-act="vid">${S.vid?'On':'Off'}</button></div>
  <div class="panel"><h3 style="margin-top:0">Backup</h3><p class="small">Your progress is saved in this browser. Copy this code to keep a backup or move it to another device. Custom pictures and videos stay in this browser and are not in the code.</p><textarea id="exp" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(S))))}</textarea><div class="row" style="margin-top:8px"><button class="btn alt" data-act="copy">Copy code</button></div>
  <p class="small">Paste a backup code to load it:</p><textarea id="imp" placeholder="Paste backup code"></textarea><div class="row" style="margin-top:8px"><button class="btn blue" data-act="import">Load backup</button></div></div>
  <button class="btn" style="background:linear-gradient(#ff5c6c,#a3001a)" data-act="reset">Start over</button></div>`}};
@@ -714,25 +929,38 @@ async function rsave(){const g=i=>$('#'+i),name=g('fn').value.trim();if(!name){t
  buildCustom();await loadMedia(c.cid);if(isNew)addUnit(c.cid);const o=S.units[c.cid];if(o&&o.rar<c.r)o.rar=c.r;save();toast(isNew?`${name} joined your collection`:'Saved');go('roster')}
 const claimN=()=>{chkDay();return DAILY.filter(m=>(S.mis.p[m.k]||0)>=m.n&&!S.mis.c[m.k]).length+ACH.filter(a=>a.ok()&&!S.ach[a.k]).length};
 const lsText=u=>`${u.ls.t==='all'?'All fighters':TY[u.ls.t].n+' fighters'}: HP, ATK and DEF +${u.ls.p}%`;
-function stageRow(s,kind,lock){const st=S.cleared[s.id],done=!TEST&&s.daily&&S.evd.c[s.id];const rw=[s.rw.gems?`${s.rw.gems} gems${kind==='story'?' first clear':''}`:'',s.rw.coins?fmt(s.rw.coins)+' coins':'',s.rw.cry?Object.entries(s.rw.cry).map(([t,n])=>`${n} ${TY[t].n} crystals`).join(''):'',s.rw.unit?'chance to recruit':''].filter(Boolean).join(' · ');
- return`<button class="stage ${lock||done?'lock':''} ${st?'done':''}" data-act="play" data-arg="${kind}:${s.id}"><div class="st"><b>${s.name}${s.boss?' · Boss':''}</b><span class="small">Lv ${s.d} · ${rw}${done?' · done today':''}</span></div>${st?'<span class="stars">★</span>':''}<span class="cost">${TEST?'Free':s.cost+' stamina'}</span></button>`}
-function findStage(kind,id){if(TEST&&kind==='rush')return mirrorRush();if(kind==='story')return STORY.find(s=>s.id===id);if(kind==='tower')return towerStage();const wk=weekly();return[...wk.tiers,...EVTS.flatMap(e=>e.tiers||[])].find(s=>s.id===id)}
+function stageRow(s,kind,lock){const st=S.cleared[s.id],done=!TEST&&s.daily&&S.evd.c[s.id];const rw=[creditReward(s,!st)?creditReward(s,!st)+' credits':'',s.rw.gems?`${s.rw.gems} gems${kind==='story'?' first clear':''}`:'',s.rw.coins?fmt(s.rw.coins)+' coins':'',s.rw.cry?Object.entries(s.rw.cry).map(([t,n])=>`${n} ${TY[t].n} crystals`).join(''):'',s.rw.unit?'chance to recruit':''].filter(Boolean).join(' · ');
+ return`<button ${lock||done?'disabled':''} class="stage ${lock||done?'lock':''} ${st?'done':''}" data-act="play" data-arg="${kind}:${s.id}"><div class="st"><b>${s.name}${s.boss?' · Boss':''}</b><span class="small">Lv ${s.d} · ${rw}${done?' · done today':''}</span></div>${st?'<span class="stars">★</span>':''}<span class="cost">${TEST||!s.cost?'Free':s.cost+' stamina'}</span></button>`}
+function findStage(kind,id){if(kind==='route')return routes.flat().find(s=>s.id===id);if(kind==='rush')return TEST||storyWins()===30?mirrorRush():null;if(kind==='story')return STORY.find(s=>s.id===id);if(kind==='tower')return towerStage();const wk=weekly();return[...wk.tiers,...EVTS.flatMap(e=>e.tiers||[])].find(s=>s.id===id)}
 
 /* ============ unit details ============ */
 function unitModal(id){const u=UNITS[id],o=S.units[id],s=stats(id);
  const maxed=o&&o.lvl>=MAXLV[o.rar],cost=o?100*o.lvl:0,acost=o?{c:5*(o.rar+1),coins:2000*(o.rar+1)}:null;
  return modal(`<div class="det"><div>${card(id,{show:1})}</div><div><h3 style="margin:0;font-size:28px">${u.name}</h3><div class="small">${u.title}</div><div style="margin:6px 0"><span class="tchip" style="--tc:${TY[u.t].c}">${TY[u.t].n}</span> <b style="color:${RCOL[o?o.rar:u.r]}">${RAR[o?o.rar:u.r]}</b></div>
  <div class="stat"><span>Level</span><span>${o?`${o.lvl}/${MAXLV[o.rar]}`:'not recruited'}</span><span>HP</span><span>${fmt(s.hp)}</span><span>ATK</span><span>${fmt(s.atk)}</span><span>DEF</span><span>${fmt(s.def)}</span><span>Potential</span><span>+${s.dup}/5</span></div></div></div>
- <div class="sk"><b>Leader:</b> ${lsText(u)}</div><div class="sk"><b>Special · ${u.sp}:</b> heavy ${TY[u.t].n} strike (7+ energy)</div><div class="sk"><b>Ultimate · ${u.ul}:</b> devastating finisher (12+ energy)</div><div class="sk"><b>Active · ${ACTIVE[u.t][0]}:</b> ${ACTIVE[u.t][1]} at 10 charge.</div><div class="sk"><b>Passive:</b> ${u.pa.d.replace('{v}',s.pv)}</div>
+ ${o?bondLine(id):''}<div class="sk"><b>Leader:</b> ${lsText(u)}</div><div class="sk"><b>Special · ${u.sp}:</b> heavy ${TY[u.t].n} strike (7+ energy)</div><div class="sk"><b>Ultimate · ${u.ul}:</b> devastating finisher (12+ energy)</div><div class="sk"><b>Active · ${ACTIVE[u.t][0]}:</b> ${ACTIVE[u.t][1]} at 10 charge.</div><div class="sk"><b>Passive:</b> ${u.pa.d.replace('{v}',s.pv)}</div>
  ${o?`<div class="row" style="margin-top:10px"><button class="btn" data-act="train" data-arg="${id}:1" ${maxed||(!TEST&&S.coins<cost)?'disabled':''}>Train +1 · ${TEST?'Free':fmt(cost)}</button><button class="btn" data-act="train" data-arg="${id}:10" ${maxed||(!TEST&&S.coins<cost)?'disabled':''}>Train +10</button>
  ${o.rar<4?`<button class="btn gold" data-act="awaken" data-arg="${id}" ${!maxed||(!TEST&&(S.cry[u.t]<acost.c||S.coins<acost.coins))?'disabled':''}>Awaken → ${RAR[o.rar+1]}</button>`:''}</div>
- ${o.rar<4?`<p class="small">Awakening needs max level${TEST?'':`, ${acost.c} ${TY[u.t].n} crystals (you have ${S.cry[u.t]}) and ${fmt(acost.coins)} coins`}.</p>`:''}<div class="row"><button class="btn alt" data-act="lead" data-arg="${id}">Make leader</button>${u.custom?`<button class="btn blue" data-act="redit" data-arg="${id}" data-close>Edit</button>`:''}<button class="btn alt" data-close>Close</button></div>`:`<p class="small">${u.custom?'Custom fighter not in your collection.':u.ev?'Recruit in the weekly limited event.':'Recruit from the Summon portal.'}</p><button class="btn alt" data-close>Close</button>`}`)}
+ ${o.rar<4?`<p class="small">Awakening needs max level${TEST?'':`, ${acost.c} ${TY[u.t].n} crystals (you have ${S.cry[u.t]}) and ${fmt(acost.coins)} coins`}.</p>`:''}<div class="row"><button class="btn alt" data-act="lead" data-arg="${id}">Make leader</button>${u.custom?`<button class="btn blue" data-act="redit" data-arg="${id}" data-close>Edit</button>`:''}<button class="btn alt" data-close>Close</button></div>`:`<p class="small">${u.custom?'Custom fighter not in your collection.':exclusive(id)?'Exclusive to '+BANNERS.find(b=>b.ids.includes(id)).title+' on the Summon screen.':goal(id)?'Clear story stage '+goal(id)+' to recruit.':u.ev?'Recruit in the weekly limited event.':'Recruit from the Summon portal.'}</p><button class="btn alt" data-close>Close</button>`}`)}
 
 /* ============ summon ============ */
 function roll(ban,minR=0){const r=Math.random();let rar=r<.03?4:r<.15?3:r<.5?2:r<.85?1:0;rar=Math.max(rar,minR);const ft=TK[weekNo()%5];
  let pool=POOL.filter(u=>u.r===rar);if(ban==='feat'){const w=pool.flatMap(u=>u.t===ft?[u,u,u]:[u]);return pick(w).id}return pick(pool).id}
-async function pull(arg){const[ban,n]=arg.split(':'),c=TEST?0:n==='10'?50:5;if(S.gems<c)return;S.gems-=c;S.pulls+=+n;prog('pull');
- const res=Array.from({length:+n},()=>roll(ban));if(+n===10&&res.every(id=>UNITS[id].r<2))res[9]=roll(ban,2);
+async function pull(arg){
+ if($('.portal'))return;
+ const [ban,num]=arg.split(':'),n=Number(num),res=[];
+ if(/^ex[0-2]$/.test(ban)){
+   if(![1,5].includes(n)||S.credits<n*10)return;
+   S.credits-=n*10;
+   for(let i=0;i<n;i++)res.push(bannerRoll(Number(ban[2]),res));
+ }else{
+   if(!['std','feat'].includes(ban)||![1,10].includes(n))return;
+   const cost=TEST?0:n*5;if(S.gems<cost)return;
+   S.gems-=cost;
+   for(let i=0;i<n;i++)res.push(roll(ban));
+   if(n===10&&res.every(id=>UNITS[id].r<2))res[9]=roll(ban,2);
+ }
+ S.pulls+=n;prog('pull');
  const out=res.map(id=>({id,st:addUnit(id)}));save();renderTop();
  const best=Math.max(...res.map(id=>UNITS[id].r));
  const p=document.createElement('div');p.className='portal';p.innerHTML=`<div class="ring"></div><div class="ring ring2"></div><div class="orbx ${best===4?'ur':''}" style="--oc:${['#bbb','#5cf','#ff6ad5','#ffc23a','#fff'][best]}"></div><div class="tip">Tap the orb</div>`;app.append(p);sfx('pull');
@@ -744,26 +972,29 @@ async function pull(arg){const[ban,n]=arg.split(':'),c=TEST?0:n==='10'?50:5;if(S
 
 /* ============ battle ============ */
 let B=null;
-async function startBattle(kind,id){const s=findStage(kind,id);if(!s)return;if(!S.team.length){toast('Build a team first');go('team');return}
+async function startBattle(kind,id){const s=findStage(kind,id);if(!s||kind==='story'&&!canEnter(s)||kind==='route'&&!routeOpen(s))return;if(!S.team.length){toast('Build a team first');go('team');return}
  tickSt();if(!TEST&&S.st<s.cost){modal(`<h3 style="margin-top:0">Not enough stamina</h3><p>You need ${s.cost}. Stamina returns 1 point every 2 minutes, or refill it for 10 earned gems.</p><div class="row"><button class="btn blue" data-act="buy" data-arg="st" data-close ${S.gems<10?'disabled':''}>Refill · 10 gems</button><button class="btn alt" data-close>Later</button></div>`);return}
  if(!TEST&&s.daily&&S.evd.c[s.id])return;
  app.classList.remove('lobby');if(!TEST)S.st-=s.cost;save();const ld=UNITS[S.team[0]].ls;
- const team=S.team.map(id=>{const u=UNITS[id],st=stats(id),b=ld.t==='all'||ld.t===u.t?1+ld.p/100:1;return{id,u,hp:st.hp*b,atk:st.atk*b,def:st.def*b,pv:st.pv,en:0}});
+ const team=S.team.map(id=>{const u=UNITS[id],st=stats(id),b=ld.t==='all'||ld.t===u.t?1+ld.p/100:1;return{id,u,hp:st.hp*b*(hasRelic(1)?1.05:1),atk:st.atk*b*(hasRelic(0)?1.05:1),def:st.def*b*(hasRelic(2)?1.05:1),pv:st.pv,en:0}});
  const mhp=team.reduce((a,m)=>a+m.hp,0);
- B={kind,s,team,hp:mhp,mhp,waves:s.w(),wave:0,turn:0,ai:0,board:Array.from({length:30},newOrb),chain:[],busy:true,boost:null,charge:0,combo:0,tgt:0,ults:0,rev:0};
+ B={kind,s,team,hp:mhp,mhp,waves:s.w(),wave:0,turn:0,ai:0,board:Array.from({length:30},newOrb),chain:[],busy:true,boost:null,charge:s.route===2?5:0,combo:0,peak:0,bursts:0,guard:false,tgt:0,ults:0,rev:0};
+ if(s===STORY[0]&&!S.cleared[s.id])planDemo();
  if(kind==='rush')for(const i of [24,25,20,21,16,17])B.board[i]=team[0].u.t;
  B.waves.forEach(w=>w.forEach(e=>e.hp=e.mhp));
  $('#top').style.display=$('#nav').style.display='none';main.scrollTop=0;
  main.innerHTML=`<div class="bt" style="--bgc:${TY[CHAPT[s.ch??0]]?.c}44"><div class="btop"><span id="bw"></span><span id="btn">Turn 1</span><span class="row" style="gap:6px"><button id="auto" class="${S.auto?'on':''}">Auto</button><button id="flee">Retreat</button></span></div>
- <div class="foes" id="foes"></div><div class="thp"><div class="bar"><i id="hpb"></i></div><span id="hpt"></span></div><div class="acts" id="acts"></div><button id="skill" disabled></button><div class="hint" id="hint"></div><div class="board" id="board"></div></div>`;
+ <div class="foes" id="foes"></div><div class="thp"><b id="combo">×0</b><div class="bar"><i id="hpb"></i></div><span id="hpt"></span></div><div class="acts" id="acts"></div><div class="tactics"><button id="skill" disabled></button><button id="guard" disabled></button></div><div class="hint" id="hint"></div><div class="board" id="board"></div></div>`;
  $('#flee').onclick=()=>{if(!B||B.busy||B.chain.length)return;if(S.auto){S.auto=0;$('#auto').classList.remove('on');save()}const m=modal(`<h3 style="margin-top:0">Retreat?</h3><p>${TEST?'Leave this battle and return to the menu?':'You will lose the stamina spent.'}</p><div class="row"><button class="btn" id="yflee" data-close>Retreat</button><button class="btn alt" data-close>Keep fighting</button></div>`);m.querySelector('#yflee').onclick=()=>{B=null;render()}};
  $('#auto').onclick=e=>{if(!B||B.chain.length)return;S.auto=S.auto?0:1;e.target.classList.toggle('on',!!S.auto);save();if(S.auto&&!B.busy)autoMove()};
- $('#skill').onclick=activate;
+ $('#skill').onclick=activate;$('#guard').onclick=guard;
  bindBoard();drawFoes();drawActs();drawBoard();drawHp();skillBar();
  const lead=team[0].u;
- if(S.vid&&lead.id>=0&&lead.id<6){
+ const intro=S.vid&&((!S.cleared[s.id]&&(s.boss||s===STORY[0]))||Math.random()<.23);
+ if(intro&&lead.id<6){
    sfx('pull');await playVid('clips/entry-'+lead.id+'.mp4',lead.name+' · '+lead.title,TY[lead.t].c);
- }else await waveText();
+ }else if(intro)await combatArt(team[0],0);
+ else await waveText();
  B.busy=false;nextActor()
 }
 function newOrb(){return Math.random()<.07?'R':pick(TK)}
@@ -794,6 +1025,7 @@ const CAP=10;
 const glyph={B:'✹',T:'◈',G:'❖',V:'ϟ',U:'☾',R:'✦'};
 const neighbors=Array.from({length:30},(_,a)=>Array.from({length:30},(_,i)=>i).filter(b=>a!==b&&adj(a,b)));
 function skillBar(){
+ forecast();
  const m=curA(),[name,desc]=ACTIVE[m.u.t],button=$('#skill');
  button.style.setProperty('--glow',TY[m.u.t].c);
  button.style.setProperty('--charge',B.charge*10+'%');
@@ -817,7 +1049,7 @@ async function activate(){
 }
 function energyOf(ch,m){
  if(!ch.length)return 0;
- return ch.reduce((a,i)=>a+(B.board[i]===m.u.t||B.board[i]==='R'?2:1),0)
+ return ch.reduce((a,i)=>a+(B.board[i]===m.u.t||B.board[i]==='R'||(B.s?.route===0&&B.board[i]==='B')?2:1),0)
   +(m.u.pa.k==='energy'?m.pv:0)+(B.boost==='G'?6:0);
 }
 function showChain(path=B.chain,preview=false){
@@ -836,7 +1068,7 @@ function showChain(path=B.chain,preview=false){
  trace.innerHTML=path.length>1?`<polyline points="${path.map(i=>{
    const o=orbs[i];return (o.offsetLeft+o.offsetWidth/2)+','+(o.offsetTop+o.offsetHeight/2);
  }).join(' ')}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:'';
- if(path.length)$('#hint').innerHTML=`${preview?'Suggested · ':''}${path.length} linked · <em>${en} energy</em> · ${en>=12?'ULTIMATE':en>=7?'SPECIAL':'Strike'}${path.length>=6?' + Heal':''}`;
+ if(path.length)$('#hint').innerHTML=`${path.length>=4&&B.combo%3===2?'BURST · ':preview?'Tap path · ':''}${path.length} linked · <em>${en} energy</em> · ${en>=12?'ULTIMATE':en>=7?'SPECIAL':'Strike'}${path.length>=6?' + Heal':''}`;
 }
 function bestChain(m,start=null){
  // Search from each eligible start. Prefer threshold breaks, healing and saving wilds.
@@ -845,14 +1077,14 @@ function bestChain(m,start=null){
  function search(path,mask,color,energy,wild){
    if(--budget<0)return;
    const n=path.length;
-   const value=energy*10+(energy>=12?90:energy>=7?40:0)+(n>=6&&B.hp<B.mhp?22:0)+n*2-wild;
+   const value=(n>=4&&B.combo%3===2?65:0)+energy*10+(energy>=12?90:energy>=7?40:0)+(n>=6&&B.hp<B.mhp?22:0)+n*2-wild;
    if(value>score){best=path.slice();score=value}
    if(n===18)return;
    for(const j of neighbors[path[n-1]]){
      const t=board[j];
      if((mask&(1<<j))||(color&&t!=='R'&&t!==color))continue;
      path.push(j);
-     search(path,mask|(1<<j),t==='R'?color:t,energy+(t===m.u.t||t==='R'?2:1),wild+(t==='R'));
+     search(path,mask|(1<<j),t==='R'?color:t,energy+(t===m.u.t||t==='R'||(B.s?.route===0&&t==='B')?2:1),wild+(t==='R'));
      path.pop();
      if(budget<=0)break;
    }
@@ -921,6 +1153,7 @@ function nextActor(){
 }
 async function autoMove(){
  if(!B||B.busy||!S.auto||B.chain.length||$('.modal'))return;
+ if(B.charge>=5&&!B.guard&&B.turn%3===2&&alive().some(e=>e.boss))guard();
  if(B.charge===CAP&&!B.boost)return activate();
  B.busy=true;skillBar();
  const ch=bestChain(curA());
@@ -932,17 +1165,19 @@ async function commit(){
  B.busy=true;skillBar();
  const m=curA(),ch=B.chain.slice(),en=energyOf(ch,m);
  B.chain=[];prog('link',ch.length);
- B.combo=ch.length>=4?Math.min(B.combo+1,6):0;
+ B.combo=comboStep(B.combo,ch.length);B.peak=Math.max(B.peak,B.combo);forecast();
  B.charge=Math.min(CAP,B.charge+ch.length);
  const orbs=$('#board').children;
  for(const i of ch){orbs[i].classList.add('pop');await sleep(18)}
  await sleep(115);refill(ch);
- if(ch.length>=6){
-   const h=Math.min(B.mhp-B.hp,B.mhp*.04);
+ const heal=(ch.length>=6?.04:0)+(B.s.route===1&&ch.length>=5?.06:0);
+ if(heal){
+   const h=Math.min(B.mhp-B.hp,B.mhp*heal);
    B.hp+=h;if(h>0)pop($('#hpt'),'+'+fmt(h),'heal');drawHp();
  }
  $('#hint').innerHTML=`<em>${m.u.name}</em> · ${en>=12?m.u.ul:en>=7?m.u.sp:'Strike'}${B.combo>1?' · '+B.combo+'× combo':''}`;
  await attack(m,en);if(!B)return;
+ if(ch.length>=4&&B.combo%3===0)await linkBurst(m);
  B.boost=null;
  if(!alive().length){
    await sleep(260);
@@ -951,7 +1186,7 @@ async function commit(){
  }
  B.ai++;
  if(B.ai>=actives().length){
-   await enemyPhase();if(!B)return;
+   await enemyPhase();if(!B)return;B.guard=false;
    if(B.hp<=0)return defeat();
    B.turn++;B.ai=0;$('#btn').textContent='Turn '+(B.turn+1);
  }
@@ -1044,13 +1279,12 @@ function strike(from,to,type,tier,impact){
 async function waveText(){const d=addFx('wave',{},B.waves.length-1===B.wave&&foesW().some(e=>e.boss)?'BOSS!':`WAVE ${B.wave+1}`);d.animate([{transform:'scale(3)',opacity:0},{transform:'scale(1)',opacity:1,offset:.25},{transform:'scale(1)',opacity:1,offset:.75},{transform:'scale(.8)',opacity:0}],{duration:1100});await sleep(1100);d.remove()}
 async function attack(m,en){let ti=B.tgt;const fs=foesW();if(!fs[ti]||fs[ti].hp<=0)ti=fs.findIndex(e=>e.hp>0);if(ti<0)return;const tgt=fs[ti],tel=$('#foes').children[ti],ael=$('#acts').children[B.ai];
  const kind=en>=12?2:en>=7?1:0;let atk=m.atk*[1,2.6,4.8][kind]*(1+en*.03);if(m.u.pa.k==='atk'&&kind)atk*=1+m.pv/100;
- atk*=(1+.1*Math.max(0,B.combo-1))*(B.boost==='B'?1.6:1);
+ atk*=(1+.1*Math.min(5,Math.max(0,B.combo-1)))*(B.boost==='B'?1.6:1);
  const crit=B.boost==='U'||m.u.pa.k==='crit'&&Math.random()<m.pv/100;const a=adv(m.u.t,tgt.t);
  let dmg=Math.max(atk*.1,atk*a*(crit?1.5:1)-(B.boost==='U'?0:tgt.def))*(.95+Math.random()*.1)|0;
  const tc=TY[m.u.t].c,A=ctr(ael),T=ctr(tel);fx.style.setProperty('--tc',tc);
- if(kind===2){B.ults++;prog('ult');await cutin(m);
- }
- if(kind===1&&S.vid&&MEDIA['vsp'+m.u.id])await playVid(MEDIA['vsp'+m.u.id],m.u.sp,tc);
+ if(kind===2){B.ults++;prog('ult')}
+ if(kind)await combatArt(m,kind);
  ael.animate([{translate:'0 0'},{translate:'0 -24px'},{translate:'0 0'}],{duration:380});
  await strike(A,T,m.u.t,kind,(k,last)=>{
    const part=kind===2?(last?dmg-3*Math.floor(dmg/5):Math.floor(dmg/5)):dmg;
@@ -1060,16 +1294,79 @@ async function attack(m,en){let ti=B.tgt;const fs=foesW();if(!fs[ti]||fs[ti].hp<
  if(m.u.pa.k==='heal'){const h=B.mhp*m.pv/100;B.hp=Math.min(B.mhp,B.hp+h);drawHp()}}
 function hitFoe(e,el,d,crit,last){e.hp-=d;el.querySelector('.fn strong').textContent=fmt(Math.max(0,e.hp))+' HP';pop(el,(crit&&last?'CRIT ':'')+fmt(d),crit?'cr':'');el.querySelector('.bar i').style.width=Math.max(0,e.hp/e.mhp*100)+'%';
  el.querySelector('.fp').animate([{filter:'brightness(3)'},{filter:'none'}],{duration:200});if(e.hp<=0&&last){el.classList.add('dead');sfx('boom')}}
-async function cutin(m){if(S.vid&&MEDIA['vul'+m.u.id]){sfx('ult');await playVid(MEDIA['vul'+m.u.id],m.u.ul,TY[m.u.t].c);return}const d=addFx('cut',{},`<div class="lines"></div><div class="band"><div class="cp">${portrait(m.u,{bg:false})}</div><div class="cn"><small>${m.u.name} · Ultimate</small><b>${m.u.ul}</b></div></div>`);d.style.setProperty('--tc',TY[m.u.t].c);sfx('ult');await sleep(1600);d.animate([{opacity:1},{opacity:0}],{duration:200}).onfinish=()=>d.remove();await sleep(150)}
+function combatArt(m,kind,partner=null){
+ const u=m.u,idx=partner?5:'BTGVU'.indexOf(u.t);
+ const label=partner?'Link burst':kind===2?'Ultimate':kind===1?'Special':'Entrance';
+ const name=partner?u.name+' + '+partner.u.name:kind===2?u.ul:kind===1?u.sp:u.title;
+ const custom=MEDIA[(kind===2?'vul':'vsp')+u.id];
+ const video=S.vid&&kind?(partner?'clips/spell-X.mp4':custom||'clips/spell-'+u.t+'.mp4'):null;
+ const view=addFx('impactPanel',{},`<div class="cutHero">${portrait(u)}${partner?portrait(partner.u):''}</div>
+ <div class="cutSpell">${art(idx)}${video?`<video playsinline ${custom&&!partner?'':'muted'} src="${video}"></video>`:''}</div>
+ <div class="moveTitle"><small>${u.name} &nbsp; / &nbsp; ${label}</small><b>${name}</b></div>
+ <span class="skipTip">Tap to skip</span>`);
+ view.style.setProperty('--tone',TY[u.t].c);
+ sfx(kind===2?'ult':'pull');
+ return new Promise(resolve=>{
+   const player=view.querySelector('video');
+   const end=()=>{clearTimeout(timer);player?.pause();view.remove();resolve()};
+   const timer=setTimeout(end,video?(custom&&!partner?30000:2600):S.auto?380:750);
+   view.onclick=end;
+   if(player){
+     player.onended=end;
+     player.onplaying=()=>player.classList.add('visible');
+     const fallback=()=>{player.remove();clearTimeout(timer);setTimeout(end,600)};
+     player.onerror=fallback;
+     player.play().catch(fallback);
+   }
+ });
+}
+function guard(){
+ if(!B||B.busy||B.chain.length||B.guard||B.charge<5)return;
+ B.charge-=5;B.guard=true;skillBar();sfx('coin');flash('#75e6ff',300,.3);
+}
+function forecast(){
+ const danger=alive().some(e=>e.boss)&&B.turn%3===2;
+ $('#guard').disabled=B.busy||B.guard||B.charge<5;
+ $('#guard').textContent=B.guard?'Shielded':danger?'Guard! · 5':'Guard · 5';
+ $('#guard').classList.toggle('danger',danger&&!B.guard);
+ $('#combo').textContent='×'+B.combo+(B.combo?' combo':'');
+ $('#combo').classList.toggle('ready',B.combo>=2);
+}
+function comboStep(previous,n){
+ return n>=4?previous+1:n===3?previous:0;
+}
+async function linkBurst(m){
+ const partner=B.team[(B.team.indexOf(m)+1)%B.team.length];
+ if(partner===m||!alive().length)return;
+ B.bursts++;
+ await combatArt(m,1,partner);
+ const from=ctr($('#acts').children[B.ai]);
+ await Promise.all(foesW().map(async(e,i)=>{
+   if(e.hp<=0)return;
+   const el=$('#foes').children[i];
+   const damage=Math.round((m.atk+partner.atk)*1.25*adv(partner.u.t,e.t));
+   await strike(from,ctr(el),partner.u.t,1,()=>{
+     hitFoe(e,el,damage,false,true);shake(el);sfx('boom');
+   });
+ }));
+}
+function planDemo(){
+ const cells=[24,25,20,21];
+ for(const i of cells)B.board[i]=B.team[0].u.t;
+ for(const i of new Set(cells.flatMap(i=>neighbors[i]))){
+   if(!cells.includes(i)&&(B.board[i]===B.team[0].u.t||B.board[i]==='R'))B.board[i]=pick(TK.filter(t=>t!==B.team[0].u.t));
+ }
+}
+
 async function enemyPhase(){const fs=foesW();for(let ei=0;ei<fs.length;ei++){const e=fs[ei];if(e.hp<=0)continue;const el=$('#foes').children[ei],hits=e.boss?2+(Math.random()<.5):1+(Math.random()<.4);
  for(let h=0;h<hits;h++){const as=actives(),ti=Math.floor(Math.random()*as.length),m=as[ti],cel=$('#acts').children[ti];const sup=e.boss&&h===0&&B.turn%3===2;
   if(sup){const w=addFx('wave',{fontSize:'40px',color:'#ff3b55'},`${e.name}: Super attack!`);w.animate([{opacity:0},{opacity:1},{opacity:1},{opacity:0}],{duration:900});await sleep(900);w.remove()}
   el.animate([{transform:'none'},{transform:'translateY(40px) scale(1.15)'},{transform:'none'}],{duration:320});await sleep(170);
-  let d=e.atk*(sup?2.2:1)*adv(e.t,m.u.t)*(.9+Math.random()*.2)-m.def;if(m.u.pa.k==='guard')d*=1-m.pv/100;d=Math.max(e.atk*.08,d)|0;
+  let d=e.atk*(sup?2.2:1)*adv(e.t,m.u.t)*(.9+Math.random()*.2)-m.def;if(m.u.pa.k==='guard')d*=1-m.pv/100;d=Math.max(e.atk*.08,d)*(B.guard?.35:1)|0;
   await strike(ctr(el),ctr(cel),e.t,sup?1:0,()=>sfx('hurt'));B.hp-=d;pop(cel,'-'+fmt(d),'hurt');shake(app,sup?14:6);cel.animate([{filter:'brightness(2) sepia(1) hue-rotate(-50deg) saturate(5)'},{filter:'none'}],{duration:300});if(sup)flash('#ff3b55',400,.6);drawHp();await sleep(80);if(B.hp<=0)return}}}
 function victory(){const s=B.s;
  if(B.kind==='rush'&&!B.rev)S.bestRush=Math.min(S.bestRush||Infinity,B.turn+1);
- const first=!S.cleared[s.id];S.cleared[s.id]=1;sfx('win');const rw=[];
+ const first=!S.cleared[s.id];S.cleared[s.id]=1;sfx('win');const rw=[];const joined=rewardProgress(s,first,rw);
  let gems=0;if(s.rw.gems&&(first||B.kind!=='story'))gems=s.rw.gems;if(s.tower)S.tower++;if(s.daily)S.evd.c[s.id]=1;S.gems+=gems;if(gems)rw.push(['Gems',gems]);
  const coins=s.rw.coins||0;S.coins+=coins;rw.push(['Coins',fmt(coins)]);
  if(s.rw.cry)for(const[t,n]of Object.entries(s.rw.cry)){S.cry[t]+=n;rw.push([TY[t].n+' crystals',n])}
@@ -1077,7 +1374,7 @@ function victory(){const s=B.s;
  let drop=null;if(s.rw.unit){const ch=first?s.rw.unit.ch:s.rw.unit.ch2;if(Math.random()<ch)drop=s.rw.unit.id}else if(Math.random()<.2){drop=pick(POOL.filter(u=>u.r<=1)).id}
  let dst='';if(drop!=null)dst=addUnit(drop);
  prog('win');if(B.kind!=='story')prog('event');addRxp(s.d*12);save();
- const m=modal(`<div class="res"><div class="big">Victory!</div><p class="small">${s.name} · ${B.turn+1} turns · ${B.ults} ultimates</p>${rw.map(r=>`<div class="rw"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+ const m=modal(`<div class="res"><div class="big">Victory!</div><p class="small">${s.name} · ${B.turn+1} turns · ${B.ults} ultimates · Best combo ×${B.peak} · ${B.bursts} bursts</p>${joined.map(id=>`<div class="joined">${portrait(UNITS[id])}<b>${UNITS[id].name} joined!</b></div>`).join('')}${rw.map(r=>`<div class="rw"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
  ${[...new Set(lv)].length?`<p class="small">Level up: ${[...new Set(lv)].map(id=>UNITS[id].name).join(', ')}</p>`:''}
  ${drop!=null?`<p><b>${dst==='new'?'New fighter joined!':'Fighter potential up!'}</b></p><div style="width:110px;margin:0 auto" class="flip">${card(drop,{nolv:1,tag:dst==='new'?'NEW':'+1'})}</div>`:''}
  <div class="row" style="justify-content:center;margin-top:12px">${s.tower?`<button class="btn gold" id="nx" data-close>Next floor</button>`:''}<button class="btn" id="ok" data-close>Continue</button></div></div>`);
@@ -1089,6 +1386,8 @@ function renderTopSilently(){save()}
 
 /* ============ actions ============ */
 const ACT={
+ route:a=>{screen='route';sub={route:+a};render()},
+ portal:a=>{sub.standard=+a;render()},
  redit:a=>{closeModals();screen='redit';sub={cid:a};sfx('tap');render()},
  rmm:async a=>{const[k,cid]=a.split(':'),c=S.custom.find(x=>x.cid===+cid);if(!c)return;await IDB.del(k+cid).catch(()=>{});c[k]=0;await loadMedia(+cid);save();render()},
  rdel:a=>{const cid=+a,c=S.custom.find(x=>x.cid===cid);const m=modal(`<h3 style="margin-top:0">Delete ${esc(c.name)}?</h3><p>This removes the fighter and its files.</p><div class="row"><button class="btn" id="yd" data-close>Delete</button><button class="btn alt" data-close>Keep</button></div>`);
@@ -1113,23 +1412,23 @@ const ACT={
  snd:()=>{S.snd=S.snd?0:1;render()},
  vid:()=>{S.vid=S.vid?0:1;render()},
  copy:async()=>{const t=$('#exp');try{await navigator.clipboard.writeText(t.value);toast('Backup code copied')}catch{t.focus();t.select();toast('Select and copy the code')}},
- import:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!d.units)throw 0;S=Object.assign(fresh(),d);buildCustom();loadMedia();save();toast('Backup loaded');go('home')}catch(e){toast('That code could not be read')}},
+ import:()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!d.units)throw 0;S=Object.assign(fresh(),d);buildCustom();profileUpgrade();loadMedia();save();toast('Backup loaded');go('home')}catch(e){toast('That code could not be read')}},
  reset:()=>{const m=modal(`<h3 style="margin-top:0">Start over?</h3><p>This erases ${TEST?'local test':'standard'} progress and its custom fighters in this browser.</p><div class="row"><button class="btn" id="yr" data-close>Erase and restart</button><button class="btn alt" data-close>Cancel</button></div>`);m.querySelector('#yr').onclick=async()=>{for(const c of S.custom||[])for(const k of MK)IDB.del(k+c.cid).catch(()=>{});S=newGame();buildCustom();save();go('home')}}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.arg,b)});
 async function awakenFx(id){const u=UNITS[id],p=document.createElement('div');p.className='portal';p.style.setProperty('--tc',TY[u.t].c);
  p.innerHTML=`<div class="ring"></div><div class="ring ring2"></div><div style="width:200px;position:relative">${card(id,{nolv:1})}</div><div class="wave" style="top:12%">AWAKENED!</div><div class="tip">${u.name} is now ${RAR[S.units[id].rar]}</div>`;app.append(p);sfx('ult');flash(TY[u.t].c,600);await sleep(600);p.onclick=()=>{p.remove();unitModal(id)}}
 
 /* ============ boot ============ */
-function newGame(){const s=fresh();[25,26,20,22,12,14].forEach(id=>s.units[id]={lvl:1,xp:0,rar:UNITS[id].r,dup:0});s.team=[12,20,25,14,22,26];
+function newGame(){const s=fresh();[25,26,20,22,12,14].forEach(id=>s.units[id]={lvl:1,xp:0,rar:UNITS[id].r,dup:0});s.team=[12,20,25,14,22,26];s.campaignVersion=1;
  if(TEST){
    s.team=[0,1,2,3,4,5];
-   for(const u of allU().filter(u=>!u.custom))s.units[u.id]={lvl:1,xp:0,rar:u.r,dup:0};
+   for(const u of allU().filter(u=>!u.custom&&!exclusive(u.id)))s.units[u.id]={lvl:1,xp:0,rar:u.r,dup:0};
  }
  return s}
 function loginBonus(){const d=today();if(S.login.day===d)return;S.login.day=d;S.login.n++;const n=(S.login.n-1)%7+1,g=n===7?50:10,c=2000*n;S.gems+=g;S.coins+=c;save();
  modal(`<div class="res"><div class="big" style="font-size:44px">Login bonus</div><p>Day ${n} of 7</p><div class="row" style="justify-content:center;gap:4px">${[1,2,3,4,5,6,7].map(i=>`<span class="cur" style="${i<=n?'background:#ffc23a;color:#2b1500':''}">${i}</span>`).join('')}</div><div class="rw"><span>Gems</span><span>${g}</span></div><div class="rw"><span>Coins</span><span>${fmt(c)}</span></div><button class="btn gold" style="margin-top:12px" data-close>Collect</button></div>`)}
 function start(d){let s=null;if(d&&d.S&&d.S.units)s=d.S;else try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- S=s&&s.units?Object.assign(fresh(),s):newGame();buildCustom();chkDay();render();if(!TEST)loginBonus();
+ S=s&&s.units?Object.assign(fresh(),s):newGame();buildCustom();profileUpgrade();chkDay();render();if(!TEST)loginBonus();
  loadMedia().then(()=>{if(!B&&!document.querySelector('.portal'))render()});
  setInterval(()=>{if(!B&&!document.querySelector('.modal,.portal')){const o=S.st;tickSt();if(S.st!==o)renderTop()}},10000);
  window.claude?.hot?.snapshot?.(()=>({S}))}

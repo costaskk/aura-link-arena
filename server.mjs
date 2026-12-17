@@ -18,9 +18,10 @@ const files = new Map([
   ['/bangers.woff2','font/woff2'],
   ['/nunito.woff2','font/woff2']
 ]);
-for(const sheet of ['squad1','squad2','squad3','enemies'])files.set('/'+sheet+'.png','image/png');
+for(const sheet of ['squad1','squad2','squad3','enemies','exclusive','arts','recruits','worlds'])files.set('/'+sheet+'.png','image/png');
 for(const id of '012345')files.set('/clips/entry-'+id+'.mp4','video/mp4');
 for(const type of 'BTUGV')files.set('/clips/active-'+type+'.mp4','video/mp4');
+for(const type of 'BTGUVX')files.set('/clips/spell-'+type+'.mp4','video/mp4');
 function listen(address,port) {
   const origin = 'http://' + address + ':' + port;
   const server = createServer(async (req,res) => {
@@ -30,9 +31,10 @@ function listen(address,port) {
     if (!['GET','HEAD'].includes(req.method)) return finish(405);
     res.setHeader('Cache-Control',path==='/'||path==='/index.html'?'no-store':'private, max-age=3600');
     res.setHeader('X-Content-Type-Options','nosniff');
+    res.setHeader('X-Arena-Version','campaign-1');
     res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' blob: data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
     if (path === '/') {
-      res.setHeader('Location','/index.html?test=1');
+      res.setHeader('Location','/index.html');
       return finish(302);
     }
     if (!files.has(path)) return finish(404);
@@ -71,7 +73,7 @@ function closeAll(servers){
 async function sameGame(origin,html){
   try{
     const response=await fetch(origin+'/index.html',{redirect:'error',signal:AbortSignal.timeout(1400)});
-    if(response.status!==200||Number(response.headers.get('content-length'))!==html.length){
+    if(response.headers.get('x-arena-version')!=='campaign-1'||response.status!==200||Number(response.headers.get('content-length'))!==html.length){
       await response.body?.cancel();
       return false;
     }
@@ -82,7 +84,7 @@ async function sameGame(origin,html){
 async function check(origin){
   for(const [path,status] of [['/',200],...[...files.keys()].map(path=>[path,200]),['/.git/config',404]]){
     const response=await fetch(origin+path,{signal:AbortSignal.timeout(5000)});
-    if(response.status!==status||(path==='/'&&!response.url.endsWith('/index.html?test=1')))
+    if(response.status!==status||(path==='/'&&!response.url.endsWith('/index.html')))
       throw Error('Unexpected response at '+origin+path);
     await response.arrayBuffer();
   }

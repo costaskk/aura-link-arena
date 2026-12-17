@@ -45,4 +45,5 @@ console.log('250 board tests and 5 active skill activations passed');
 const stub={style:{setProperty(){}},children:Array.from({length:30},(_,i)=>({offsetTop:10*Math.floor(i/6),animate(){}}))};
 const current={u:{t:'T',pa:{k:'atk'}}};
 const $=()=>stub,curA=()=>current,noop=()=>{},drawBoard=noop,drawHp=noop,flash=noop,nextActor=noop,sfx=noop,pop=noop,fmt=String,newOrb=()=>'B',S={vid:0},TY=Object.fromEntries(Array.from('BTGUV',x=>[x,{c:'#fff'}]));
+const forecast=noop;
 eval(logic+tests);

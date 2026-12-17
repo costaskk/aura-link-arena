@@ -1,8 +1,8 @@
 # Aura Link Arena
 
-An original fighting card RPG with a free test mode and a separate standard campaign. The game, fonts, portraits and movies are bundled in this folder. Keep them together.
+An original fighting card RPG with a progression campaign and a separate test profile. The game, fonts, portraits and movies are bundled in this folder. Keep them together.
 
-## Launch the test server
+## Launch the game
 
 On Windows, extract the full archive and double-click **Play Arena.cmd**. The launcher uses Node.js, opens the local game and prints both addresses. Keep the console open while playing. Press Ctrl+C to stop it. No npm install is needed.
 
@@ -12,7 +12,7 @@ Launching again reopens a matching copy if it is already serving the game. If th
 | --- | --- |
 | Host PC | [Local game](http://127.0.0.1:18787/) |
 | Device connected to your tailnet | Use the Tailscale link printed in the console |
-| Standard campaign on this PC | [Standard mode](http://127.0.0.1:18787/index.html) |
+| Test profile on this PC | [Sandbox](http://127.0.0.1:18787/index.html?test=1) |
 
 You can also run `node server.mjs` from this folder. The server listens only on 127.0.0.1 and the detected Tailscale IPv4 address. Anyone who can reach the game through your tailnet can load the bundled files. There is no game login. The server has no save or upload endpoint.
 
@@ -21,16 +21,51 @@ You can also run `node server.mjs` from this folder. The server listens only on 
 - If the remote address fails, check whether Tailscale is connected on both devices and whether the tailnet policy and host firewall allow the printed TCP port. If no Tailscale address is detected, the launcher starts locally only. Restart after reconnecting Tailscale.
 - Use the environment variable `ARENA_PORT` to select another port. Changing the port or address gives the browser a different storage location.
 
-## Play
+## Campaign and progression
 
-A fresh test profile has all 33 fighters and 30 story stages unlocked. Summons, revives, training, awakening and stage entry cost nothing. You still need to reach a fighter's current level cap to awaken them. Standard mode uses earned resources. Neither mode uses real money.
+The campaign opens by default and starts with six fighters. Story and Expeditions use no stamina. All rewards come from play. There are no real-money purchases.
 
-**Mirror Rush** pits your team against Zeph, Senna and Vex. The home screen tracks your fastest clear in turns without reviving.
+- **Story** has 30 stages. Clear one to unlock the next. You earn 10 banner credits on each first clear and 2 per replay. Older campaign saves receive credit for their previous clears once.
+- **Recruitment** tracks the nine story allies. Nara, Jin, Cleo, Roan, Sable, Basil, Iona, Neru and Aster join after stages 1, 3, 5, 8, 10, 15, 20, 25 and 30. Select them in Team to change your lineup.
+- **Bonds** reward keeping a fighter on the team. Every five victories add 5% to that fighter's stats, up to 25% after 25 wins.
+- **Mirror Rush** unlocks after stage 30. Defeat Zeph, Senna and Vex. The home screen tracks your fastest clear in turns without reviving.
 
-- Tap any orb on the glowing path to take the whole suggestion. Tap elsewhere for an automatic chain starting there. Drag for manual control and retrace one step to undo. Diagonals count. Rainbow orbs match any type.
+## Expeditions
+
+Start any route at any time. Each has three stages, its own progress, a combat rule and a collectible seal. First clears earn 20, 30 and 50 credits respectively. Replays earn 5. All victories also give XP, crystals and coins.
+
+| Route | Battle rule | Permanent reward |
+| --- | --- | --- |
+| Foundry Run | Blaze orbs grant double energy to every fighter | Phoenix seal, +5% team ATK |
+| Sunken Court | Link at least 5 orbs to recover an extra 6% HP | Leviathan seal, +5% team HP |
+| Cloudbreak | Begin with 5 charge | Eagle seal, +5% team DEF |
+
+Each seal applies to every team automatically. Completing the three routes earns 300 first-clear credits without advancing the main story.
+
+## Summon banners
+
+The six exclusive UR fighters are available only on their own banners using earned credits. One pull costs 10 credits and five cost 50. Neither ordinary gems nor the free test portal grant exclusive fighters.
+
+| Banner | Exclusive pair |
+| --- | --- |
+| Fire & Flood | Rook and Maris |
+| Stormwatch | Vesper and Talon |
+| Midnight Frost | Eira and Cato |
+
+Each banner has a separate counter that persists across sessions. A pull has a 20% chance to give a featured fighter. After four misses the next pull is guaranteed to give one. Featured pulls reset the counter and favor any member of the pair you still lack. A miss draws from the standard pool. Ten pulls on one banner guarantee both fighters.
+
+## Battle controls
+
+- Tap any orb on the glowing path for the full suggestion. Tap elsewhere for an automatic chain starting there. Drag for manual control and retrace one step to undo. Diagonals count. Rainbows match any type.
 - Matching your fighter's type or collecting a rainbow gives double energy. At 7 energy you fire a Special. At 12 you fire an Ultimate. A chain of 6 or more heals 4% of team HP.
-- Each consecutive chain of at least 4 adds 10% damage after the first, up to 50%. Shorter chains break the streak. Remaining orbs fall into the spaces you clear.
-- Select an enemy by tapping its portrait. The first three fighters act on odd turns and the next three on even turns. Tap **Auto** to let the game choose paths and activate charged skills.
+- Each chain of 4 or more builds the combo. A chain of 3 preserves it. Shorter chains break it. Damage increases by 10% per step after the first up to 50%. Every third step triggers a Link Burst with the next fighter against surviving enemies.
+- Spend 5 charge on **Guard** to reduce incoming damage by 65% until the next enemy phase ends, or save 10 for your active skill. Watch for the red warning before a boss super attack.
+- Tap an enemy portrait to target it. The first three fighters act on odd turns and the next three on even turns. **Auto** can choose paths, shield against boss supers and activate skills.
+
+## Separate test profile
+
+Open `/index.html?test=1` on the same host to use the previous sandbox save. A new test profile has 42 non-exclusive fighters, unrestricted Story stages and free standard summons, training and revives. Banner credits must still be earned. Campaign and sandbox progress are separate.
+
 
 ## Active skills
 
@@ -44,7 +79,7 @@ Each orb adds one point to a shared 10-point meter. When full, tap **Activate** 
 | Gale | Sky Spiral | Gain 6 energy this attack |
 | Volt | Arc Relay | Change four center orbs into rainbows |
 
-Lead with Kairo, Senna, Vex, Zeph, Lyra or Brakk to see their entrance. Each active has an elemental movie. Tap a movie to skip it or turn off **Fighter videos** in Settings.
+Leaders appear on first attempts at the opening stage and uncleared bosses, plus occasional battles. Kairo, Senna, Vex, Zeph, Lyra and Brakk have dedicated entrance movies. Specials and Ultimates combine fighter art with elemental attack footage. Turning off videos retains a brief illustrated cut-in. Tap a movie to skip it or turn off **Fighter videos** in Settings.
 
 ## Personal roster and saves
 
@@ -55,8 +90,9 @@ Progress and personal media are stored per browser and address. Test and standar
 ## Project files
 
 - `index.html` contains the game. Opening it directly starts the standard campaign.
-- The five PNG sheets contain the original fighter and enemy art. The `clips` folder contains six entrance videos and five active effects.
+- Nine PNG sheets contain original art for 48 fighters, enemies, six regions and attack effects. The `clips` folder contains 17 movies for entrances, active skills, attacks and Link Bursts.
 - Bangers and Nunito are bundled with their licenses. For an Android wrapper, copy the HTML, PNGs, WOFF2 fonts, font licenses and clips folder into the web directory.
 - `server.mjs` serves only the game files and supports video range requests.
 - Run `node combat.test.cjs` to check randomized orb paths, gravity and ability activation.
 - Run `node server.test.mjs` to check duplicate launches and port conflicts.
+- Run `node campaign.test.cjs` to check progression, save migration, routes and banner guarantees.
